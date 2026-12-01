@@ -1,0 +1,2405 @@
+{
+  "declaration_id": "PRIV-REVIEW-FIX-001",
+  "title": "安全事件汇报台 · 新公开表发布前群体隐私复核（虚构测试声明）",
+  "n_groups": 6,
+  "n_existing": 8,
+  "n_fields": 6,
+  "enumeration_max_vectors": 117649,
+  "baseline": {
+    "safe": true,
+    "sat": true,
+    "protected": [
+      {
+        "gid": "G1",
+        "name": "虚构·北闸机房值守组",
+        "protected": true,
+        "declared_range": [
+          0,
+          6
+        ],
+        "initial_cardinality": 7,
+        "min_possible_values": 3,
+        "domain": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "domain_size": 4,
+        "unique": false,
+        "below_floor": false,
+        "violated": false,
+        "reason": "满足保留要求"
+      },
+      {
+        "gid": "G2",
+        "name": "虚构·西廊运维班组",
+        "protected": true,
+        "declared_range": [
+          0,
+          6
+        ],
+        "initial_cardinality": 7,
+        "min_possible_values": 3,
+        "domain": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "domain_size": 4,
+        "unique": false,
+        "below_floor": false,
+        "violated": false,
+        "reason": "满足保留要求"
+      },
+      {
+        "gid": "G3",
+        "name": "虚构·东厅监控组",
+        "protected": true,
+        "declared_range": [
+          0,
+          6
+        ],
+        "initial_cardinality": 7,
+        "min_possible_values": 2,
+        "domain": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "domain_size": 4,
+        "unique": false,
+        "below_floor": false,
+        "violated": false,
+        "reason": "满足保留要求"
+      }
+    ],
+    "all_domains": {
+      "G1": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "G2": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "G3": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "G4": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "G5": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "G6": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "feasible_vectors": 2000
+  },
+  "full_table": {
+    "safe": false,
+    "sat": true,
+    "protected": [
+      {
+        "gid": "G1",
+        "name": "虚构·北闸机房值守组",
+        "protected": true,
+        "declared_range": [
+          0,
+          6
+        ],
+        "initial_cardinality": 7,
+        "min_possible_values": 3,
+        "domain": [
+          4
+        ],
+        "domain_size": 1,
+        "unique": true,
+        "below_floor": true,
+        "violated": true,
+        "reason": "唯一值泄漏"
+      },
+      {
+        "gid": "G2",
+        "name": "虚构·西廊运维班组",
+        "protected": true,
+        "declared_range": [
+          0,
+          6
+        ],
+        "initial_cardinality": 7,
+        "min_possible_values": 3,
+        "domain": [
+          4,
+          5
+        ],
+        "domain_size": 2,
+        "unique": false,
+        "below_floor": true,
+        "violated": true,
+        "reason": "可行值数 2 小于规定可能值数 3"
+      },
+      {
+        "gid": "G3",
+        "name": "虚构·东厅监控组",
+        "protected": true,
+        "declared_range": [
+          0,
+          6
+        ],
+        "initial_cardinality": 7,
+        "min_possible_values": 2,
+        "domain": [
+          4
+        ],
+        "domain_size": 1,
+        "unique": true,
+        "below_floor": true,
+        "violated": true,
+        "reason": "唯一值泄漏"
+      }
+    ],
+    "all_domains": {
+      "G1": [
+        4
+      ],
+      "G2": [
+        4,
+        5
+      ],
+      "G3": [
+        4
+      ],
+      "G4": [
+        1,
+        2,
+        3
+      ],
+      "G5": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "G6": [
+        4,
+        5
+      ]
+    },
+    "examples": [
+      {
+        "groups": {
+          "G1": 4,
+          "G2": 4,
+          "G3": 4,
+          "G4": 1,
+          "G5": 0,
+          "G6": 5
+        },
+        "overlaps": {
+          "E12": 0,
+          "E34": 0,
+          "E26": 0
+        }
+      },
+      {
+        "groups": {
+          "G1": 4,
+          "G2": 4,
+          "G3": 4,
+          "G4": 1,
+          "G5": 1,
+          "G6": 5
+        },
+        "overlaps": {
+          "E12": 0,
+          "E34": 0,
+          "E26": 0
+        }
+      },
+      {
+        "groups": {
+          "G1": 4,
+          "G2": 4,
+          "G3": 4,
+          "G4": 1,
+          "G5": 2,
+          "G6": 5
+        },
+        "overlaps": {
+          "E12": 0,
+          "E34": 0,
+          "E26": 0
+        }
+      }
+    ],
+    "feasible_vectors": 36
+  },
+  "differential": [
+    {
+      "gid": "G1",
+      "name": "虚构·北闸机房值守组",
+      "min_possible_values": 3,
+      "baseline_domain": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "baseline_size": 4,
+      "baseline_safe": true,
+      "full_domain": [
+        4
+      ],
+      "full_size": 1,
+      "removed_values": [
+        2,
+        3,
+        5
+      ],
+      "full_verdict": {
+        "gid": "G1",
+        "name": "虚构·北闸机房值守组",
+        "protected": true,
+        "declared_range": [
+          0,
+          6
+        ],
+        "initial_cardinality": 7,
+        "min_possible_values": 3,
+        "domain": [
+          4
+        ],
+        "domain_size": 1,
+        "unique": true,
+        "below_floor": true,
+        "violated": true,
+        "reason": "唯一值泄漏"
+      }
+    },
+    {
+      "gid": "G2",
+      "name": "虚构·西廊运维班组",
+      "min_possible_values": 3,
+      "baseline_domain": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "baseline_size": 4,
+      "baseline_safe": true,
+      "full_domain": [
+        4,
+        5
+      ],
+      "full_size": 2,
+      "removed_values": [
+        3,
+        6
+      ],
+      "full_verdict": {
+        "gid": "G2",
+        "name": "虚构·西廊运维班组",
+        "protected": true,
+        "declared_range": [
+          0,
+          6
+        ],
+        "initial_cardinality": 7,
+        "min_possible_values": 3,
+        "domain": [
+          4,
+          5
+        ],
+        "domain_size": 2,
+        "unique": false,
+        "below_floor": true,
+        "violated": true,
+        "reason": "可行值数 2 小于规定可能值数 3"
+      }
+    },
+    {
+      "gid": "G3",
+      "name": "虚构·东厅监控组",
+      "min_possible_values": 2,
+      "baseline_domain": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "baseline_size": 4,
+      "baseline_safe": true,
+      "full_domain": [
+        4
+      ],
+      "full_size": 1,
+      "removed_values": [
+        2,
+        3,
+        5
+      ],
+      "full_verdict": {
+        "gid": "G3",
+        "name": "虚构·东厅监控组",
+        "protected": true,
+        "declared_range": [
+          0,
+          6
+        ],
+        "initial_cardinality": 7,
+        "min_possible_values": 2,
+        "domain": [
+          4
+        ],
+        "domain_size": 1,
+        "unique": true,
+        "below_floor": true,
+        "violated": true,
+        "reason": "唯一值泄漏"
+      }
+    }
+  ],
+  "minimal_witnesses": [
+    {
+      "seqs": [
+        1
+      ],
+      "field_ids": [
+        "F1"
+      ],
+      "type": "unique_leak",
+      "findings": [
+        {
+          "gid": "G1",
+          "name": "虚构·北闸机房值守组",
+          "reason": "唯一值泄漏",
+          "domain": [
+            4
+          ],
+          "domain_size": 1,
+          "min_possible_values": 3,
+          "unique": true,
+          "below_floor": true
+        }
+      ],
+      "contradiction": false,
+      "evidence": {
+        "feasible_vectors": 600,
+        "domains": {
+          "G1": [
+            4
+          ],
+          "G2": [
+            4,
+            5,
+            6
+          ],
+          "G3": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "G4": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "G5": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "G6": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "violated_gids": [
+          "G1"
+        ],
+        "examples": [
+          {
+            "groups": {
+              "G1": 4,
+              "G2": 4,
+              "G3": 2,
+              "G4": 3,
+              "G5": 0,
+              "G6": 1
+            },
+            "overlaps": {
+              "E12": 0,
+              "E34": 0
+            }
+          },
+          {
+            "groups": {
+              "G1": 4,
+              "G2": 4,
+              "G3": 2,
+              "G4": 3,
+              "G5": 0,
+              "G6": 2
+            },
+            "overlaps": {
+              "E12": 0,
+              "E34": 0
+            }
+          },
+          {
+            "groups": {
+              "G1": 4,
+              "G2": 4,
+              "G3": 2,
+              "G4": 3,
+              "G5": 0,
+              "G6": 3
+            },
+            "overlaps": {
+              "E12": 0,
+              "E34": 0
+            }
+          }
+        ]
+      },
+      "ablation": [
+        {
+          "removed_seq": 1,
+          "removed_field": "F1",
+          "rest_seqs": [],
+          "safe": true,
+          "sat": true,
+          "protected_domain_sizes": {
+            "G1": 4,
+            "G2": 4,
+            "G3": 4
+          },
+          "protected_domains": {
+            "G1": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "G2": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "G3": [
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "findings": []
+        }
+      ]
+    },
+    {
+      "seqs": [
+        2,
+        3
+      ],
+      "field_ids": [
+        "F2",
+        "F3"
+      ],
+      "type": "unique_leak",
+      "findings": [
+        {
+          "gid": "G3",
+          "name": "虚构·东厅监控组",
+          "reason": "唯一值泄漏",
+          "domain": [
+            4
+          ],
+          "domain_size": 1,
+          "min_possible_values": 2,
+          "unique": true,
+          "below_floor": true
+        }
+      ],
+      "contradiction": false,
+      "evidence": {
+        "feasible_vectors": 600,
+        "domains": {
+          "G1": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "G2": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "G3": [
+            4
+          ],
+          "G4": [
+            1,
+            2,
+            3
+          ],
+          "G5": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "G6": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "violated_gids": [
+          "G3"
+        ],
+        "examples": [
+          {
+            "groups": {
+              "G1": 2,
+              "G2": 6,
+              "G3": 4,
+              "G4": 1,
+              "G5": 0,
+              "G6": 1
+            },
+            "overlaps": {
+              "E12": 0,
+              "E34": 0
+            }
+          },
+          {
+            "groups": {
+              "G1": 2,
+              "G2": 6,
+              "G3": 4,
+              "G4": 1,
+              "G5": 0,
+              "G6": 2
+            },
+            "overlaps": {
+              "E12": 0,
+              "E34": 0
+            }
+          },
+          {
+            "groups": {
+              "G1": 2,
+              "G2": 6,
+              "G3": 4,
+              "G4": 1,
+              "G5": 0,
+              "G6": 3
+            },
+            "overlaps": {
+              "E12": 0,
+              "E34": 0
+            }
+          }
+        ]
+      },
+      "ablation": [
+        {
+          "removed_seq": 2,
+          "removed_field": "F2",
+          "rest_seqs": [
+            3
+          ],
+          "safe": true,
+          "sat": true,
+          "protected_domain_sizes": {
+            "G1": 4,
+            "G2": 4,
+            "G3": 3
+          },
+          "protected_domains": {
+            "G1": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "G2": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "G3": [
+              2,
+              3,
+              4
+            ]
+          },
+          "findings": []
+        },
+        {
+          "removed_seq": 3,
+          "removed_field": "F3",
+          "rest_seqs": [
+            2
+          ],
+          "safe": true,
+          "sat": true,
+          "protected_domain_sizes": {
+            "G1": 4,
+            "G2": 4,
+            "G3": 2
+          },
+          "protected_domains": {
+            "G1": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "G2": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "G3": [
+              4,
+              5
+            ]
+          },
+          "findings": []
+        }
+      ]
+    },
+    {
+      "seqs": [
+        4,
+        5
+      ],
+      "field_ids": [
+        "F4",
+        "F5"
+      ],
+      "type": "insufficient_values",
+      "findings": [
+        {
+          "gid": "G2",
+          "name": "虚构·西廊运维班组",
+          "reason": "可行值数 2 小于规定可能值数 3",
+          "domain": [
+            4,
+            5
+          ],
+          "domain_size": 2,
+          "min_possible_values": 3,
+          "unique": false,
+          "below_floor": true
+        }
+      ],
+      "contradiction": false,
+      "evidence": {
+        "feasible_vectors": 320,
+        "domains": {
+          "G1": [
+            3,
+            4,
+            5
+          ],
+          "G2": [
+            4,
+            5
+          ],
+          "G3": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "G4": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "G5": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "G6": [
+            4,
+            5
+          ]
+        },
+        "violated_gids": [
+          "G2"
+        ],
+        "examples": [
+          {
+            "groups": {
+              "G1": 3,
+              "G2": 5,
+              "G3": 2,
+              "G4": 3,
+              "G5": 0,
+              "G6": 4
+            },
+            "overlaps": {
+              "E12": 0,
+              "E34": 0,
+              "E26": 0
+            }
+          },
+          {
+            "groups": {
+              "G1": 3,
+              "G2": 5,
+              "G3": 2,
+              "G4": 3,
+              "G5": 0,
+              "G6": 5
+            },
+            "overlaps": {
+              "E12": 0,
+              "E34": 0,
+              "E26": 1
+            }
+          },
+          {
+            "groups": {
+              "G1": 3,
+              "G2": 5,
+              "G3": 2,
+              "G4": 3,
+              "G5": 1,
+              "G6": 4
+            },
+            "overlaps": {
+              "E12": 0,
+              "E34": 0,
+              "E26": 0
+            }
+          }
+        ]
+      },
+      "ablation": [
+        {
+          "removed_seq": 4,
+          "removed_field": "F4",
+          "rest_seqs": [
+            5
+          ],
+          "safe": true,
+          "sat": true,
+          "protected_domain_sizes": {
+            "G1": 3,
+            "G2": 3,
+            "G3": 4
+          },
+          "protected_domains": {
+            "G1": [
+              3,
+              4,
+              5
+            ],
+            "G2": [
+              3,
+              4,
+              5
+            ],
+            "G3": [
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "findings": []
+        },
+        {
+          "removed_seq": 5,
+          "removed_field": "F5",
+          "rest_seqs": [
+            4
+          ],
+          "safe": true,
+          "sat": true,
+          "protected_domain_sizes": {
+            "G1": 4,
+            "G2": 3,
+            "G3": 4
+          },
+          "protected_domains": {
+            "G1": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "G2": [
+              4,
+              5,
+              6
+            ],
+            "G3": [
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "findings": []
+        }
+      ]
+    }
+  ],
+  "per_group_witnesses": {
+    "G1": [
+      [
+        1
+      ]
+    ],
+    "G2": [
+      [
+        1,
+        5
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "G3": [
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  "safe_subset_count": 18,
+  "unsafe_subset_count": 46,
+  "max_safe_field_count": 3,
+  "maximal_safe_sets": [
+    [
+      2,
+      4,
+      6
+    ],
+    [
+      2,
+      5,
+      6
+    ],
+    [
+      3,
+      4,
+      6
+    ],
+    [
+      3,
+      5,
+      6
+    ]
+  ],
+  "recommended_seqs": [
+    2,
+    4,
+    6
+  ],
+  "recommended_field_ids": [
+    "F2",
+    "F4",
+    "F6"
+  ],
+  "contradiction_subsets": [],
+  "contradiction_minimal_witnesses": [],
+  "safe_ranking_top": [
+    [
+      2,
+      4,
+      6
+    ],
+    [
+      2,
+      5,
+      6
+    ],
+    [
+      3,
+      4,
+      6
+    ],
+    [
+      3,
+      5,
+      6
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      5,
+      6
+    ]
+  ],
+  "subset_table": [
+    {
+      "seqs": [],
+      "field_ids": [],
+      "safe": true,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 4,
+        "G2": 4,
+        "G3": 4
+      },
+      "findings": []
+    },
+    {
+      "seqs": [
+        1
+      ],
+      "field_ids": [
+        "F1"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 3,
+        "G3": 4
+      },
+      "findings": [
+        "G1 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        2
+      ],
+      "field_ids": [
+        "F2"
+      ],
+      "safe": true,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 4,
+        "G2": 4,
+        "G3": 2
+      },
+      "findings": []
+    },
+    {
+      "seqs": [
+        3
+      ],
+      "field_ids": [
+        "F3"
+      ],
+      "safe": true,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 4,
+        "G2": 4,
+        "G3": 3
+      },
+      "findings": []
+    },
+    {
+      "seqs": [
+        4
+      ],
+      "field_ids": [
+        "F4"
+      ],
+      "safe": true,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 4,
+        "G2": 3,
+        "G3": 4
+      },
+      "findings": []
+    },
+    {
+      "seqs": [
+        5
+      ],
+      "field_ids": [
+        "F5"
+      ],
+      "safe": true,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 3,
+        "G2": 3,
+        "G3": 4
+      },
+      "findings": []
+    },
+    {
+      "seqs": [
+        6
+      ],
+      "field_ids": [
+        "F6"
+      ],
+      "safe": true,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 4,
+        "G2": 4,
+        "G3": 4
+      },
+      "findings": []
+    },
+    {
+      "seqs": [
+        1,
+        2
+      ],
+      "field_ids": [
+        "F1",
+        "F2"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 3,
+        "G3": 2
+      },
+      "findings": [
+        "G1 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        3
+      ],
+      "field_ids": [
+        "F1",
+        "F3"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 3,
+        "G3": 3
+      },
+      "findings": [
+        "G1 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        4
+      ],
+      "field_ids": [
+        "F1",
+        "F4"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 3,
+        "G3": 4
+      },
+      "findings": [
+        "G1 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        5
+      ],
+      "field_ids": [
+        "F1",
+        "F5"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 2,
+        "G3": 4
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G2 可行值数 2 小于规定可能值数 3"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        6
+      ],
+      "field_ids": [
+        "F1",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 3,
+        "G3": 4
+      },
+      "findings": [
+        "G1 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        2,
+        3
+      ],
+      "field_ids": [
+        "F2",
+        "F3"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 4,
+        "G2": 4,
+        "G3": 1
+      },
+      "findings": [
+        "G3 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        2,
+        4
+      ],
+      "field_ids": [
+        "F2",
+        "F4"
+      ],
+      "safe": true,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 4,
+        "G2": 3,
+        "G3": 2
+      },
+      "findings": []
+    },
+    {
+      "seqs": [
+        2,
+        5
+      ],
+      "field_ids": [
+        "F2",
+        "F5"
+      ],
+      "safe": true,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 3,
+        "G2": 3,
+        "G3": 2
+      },
+      "findings": []
+    },
+    {
+      "seqs": [
+        2,
+        6
+      ],
+      "field_ids": [
+        "F2",
+        "F6"
+      ],
+      "safe": true,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 4,
+        "G2": 4,
+        "G3": 2
+      },
+      "findings": []
+    },
+    {
+      "seqs": [
+        3,
+        4
+      ],
+      "field_ids": [
+        "F3",
+        "F4"
+      ],
+      "safe": true,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 4,
+        "G2": 3,
+        "G3": 3
+      },
+      "findings": []
+    },
+    {
+      "seqs": [
+        3,
+        5
+      ],
+      "field_ids": [
+        "F3",
+        "F5"
+      ],
+      "safe": true,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 3,
+        "G2": 3,
+        "G3": 3
+      },
+      "findings": []
+    },
+    {
+      "seqs": [
+        3,
+        6
+      ],
+      "field_ids": [
+        "F3",
+        "F6"
+      ],
+      "safe": true,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 4,
+        "G2": 4,
+        "G3": 3
+      },
+      "findings": []
+    },
+    {
+      "seqs": [
+        4,
+        5
+      ],
+      "field_ids": [
+        "F4",
+        "F5"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 3,
+        "G2": 2,
+        "G3": 4
+      },
+      "findings": [
+        "G2 可行值数 2 小于规定可能值数 3"
+      ]
+    },
+    {
+      "seqs": [
+        4,
+        6
+      ],
+      "field_ids": [
+        "F4",
+        "F6"
+      ],
+      "safe": true,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 4,
+        "G2": 3,
+        "G3": 4
+      },
+      "findings": []
+    },
+    {
+      "seqs": [
+        5,
+        6
+      ],
+      "field_ids": [
+        "F5",
+        "F6"
+      ],
+      "safe": true,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 3,
+        "G2": 3,
+        "G3": 4
+      },
+      "findings": []
+    },
+    {
+      "seqs": [
+        1,
+        2,
+        3
+      ],
+      "field_ids": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 3,
+        "G3": 1
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G3 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        2,
+        4
+      ],
+      "field_ids": [
+        "F1",
+        "F2",
+        "F4"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 3,
+        "G3": 2
+      },
+      "findings": [
+        "G1 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        2,
+        5
+      ],
+      "field_ids": [
+        "F1",
+        "F2",
+        "F5"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 2,
+        "G3": 2
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G2 可行值数 2 小于规定可能值数 3"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        2,
+        6
+      ],
+      "field_ids": [
+        "F1",
+        "F2",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 3,
+        "G3": 2
+      },
+      "findings": [
+        "G1 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        3,
+        4
+      ],
+      "field_ids": [
+        "F1",
+        "F3",
+        "F4"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 3,
+        "G3": 3
+      },
+      "findings": [
+        "G1 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        3,
+        5
+      ],
+      "field_ids": [
+        "F1",
+        "F3",
+        "F5"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 2,
+        "G3": 3
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G2 可行值数 2 小于规定可能值数 3"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        3,
+        6
+      ],
+      "field_ids": [
+        "F1",
+        "F3",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 3,
+        "G3": 3
+      },
+      "findings": [
+        "G1 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        4,
+        5
+      ],
+      "field_ids": [
+        "F1",
+        "F4",
+        "F5"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 2,
+        "G3": 4
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G2 可行值数 2 小于规定可能值数 3"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        4,
+        6
+      ],
+      "field_ids": [
+        "F1",
+        "F4",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 3,
+        "G3": 4
+      },
+      "findings": [
+        "G1 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        5,
+        6
+      ],
+      "field_ids": [
+        "F1",
+        "F5",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 2,
+        "G3": 4
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G2 可行值数 2 小于规定可能值数 3"
+      ]
+    },
+    {
+      "seqs": [
+        2,
+        3,
+        4
+      ],
+      "field_ids": [
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 4,
+        "G2": 3,
+        "G3": 1
+      },
+      "findings": [
+        "G3 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        2,
+        3,
+        5
+      ],
+      "field_ids": [
+        "F2",
+        "F3",
+        "F5"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 3,
+        "G2": 3,
+        "G3": 1
+      },
+      "findings": [
+        "G3 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        2,
+        3,
+        6
+      ],
+      "field_ids": [
+        "F2",
+        "F3",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 4,
+        "G2": 4,
+        "G3": 1
+      },
+      "findings": [
+        "G3 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        2,
+        4,
+        5
+      ],
+      "field_ids": [
+        "F2",
+        "F4",
+        "F5"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 3,
+        "G2": 2,
+        "G3": 2
+      },
+      "findings": [
+        "G2 可行值数 2 小于规定可能值数 3"
+      ]
+    },
+    {
+      "seqs": [
+        2,
+        4,
+        6
+      ],
+      "field_ids": [
+        "F2",
+        "F4",
+        "F6"
+      ],
+      "safe": true,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 4,
+        "G2": 3,
+        "G3": 2
+      },
+      "findings": []
+    },
+    {
+      "seqs": [
+        2,
+        5,
+        6
+      ],
+      "field_ids": [
+        "F2",
+        "F5",
+        "F6"
+      ],
+      "safe": true,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 3,
+        "G2": 3,
+        "G3": 2
+      },
+      "findings": []
+    },
+    {
+      "seqs": [
+        3,
+        4,
+        5
+      ],
+      "field_ids": [
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 3,
+        "G2": 2,
+        "G3": 3
+      },
+      "findings": [
+        "G2 可行值数 2 小于规定可能值数 3"
+      ]
+    },
+    {
+      "seqs": [
+        3,
+        4,
+        6
+      ],
+      "field_ids": [
+        "F3",
+        "F4",
+        "F6"
+      ],
+      "safe": true,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 4,
+        "G2": 3,
+        "G3": 3
+      },
+      "findings": []
+    },
+    {
+      "seqs": [
+        3,
+        5,
+        6
+      ],
+      "field_ids": [
+        "F3",
+        "F5",
+        "F6"
+      ],
+      "safe": true,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 3,
+        "G2": 3,
+        "G3": 3
+      },
+      "findings": []
+    },
+    {
+      "seqs": [
+        4,
+        5,
+        6
+      ],
+      "field_ids": [
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 3,
+        "G2": 2,
+        "G3": 4
+      },
+      "findings": [
+        "G2 可行值数 2 小于规定可能值数 3"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "field_ids": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 3,
+        "G3": 1
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G3 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "field_ids": [
+        "F1",
+        "F2",
+        "F3",
+        "F5"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 2,
+        "G3": 1
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G2 可行值数 2 小于规定可能值数 3",
+        "G3 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "field_ids": [
+        "F1",
+        "F2",
+        "F3",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 3,
+        "G3": 1
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G3 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "field_ids": [
+        "F1",
+        "F2",
+        "F4",
+        "F5"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 2,
+        "G3": 2
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G2 可行值数 2 小于规定可能值数 3"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "field_ids": [
+        "F1",
+        "F2",
+        "F4",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 3,
+        "G3": 2
+      },
+      "findings": [
+        "G1 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "field_ids": [
+        "F1",
+        "F2",
+        "F5",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 2,
+        "G3": 2
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G2 可行值数 2 小于规定可能值数 3"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "field_ids": [
+        "F1",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 2,
+        "G3": 3
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G2 可行值数 2 小于规定可能值数 3"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "field_ids": [
+        "F1",
+        "F3",
+        "F4",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 3,
+        "G3": 3
+      },
+      "findings": [
+        "G1 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "field_ids": [
+        "F1",
+        "F3",
+        "F5",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 2,
+        "G3": 3
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G2 可行值数 2 小于规定可能值数 3"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "field_ids": [
+        "F1",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 2,
+        "G3": 4
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G2 可行值数 2 小于规定可能值数 3"
+      ]
+    },
+    {
+      "seqs": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "field_ids": [
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 3,
+        "G2": 2,
+        "G3": 1
+      },
+      "findings": [
+        "G2 可行值数 2 小于规定可能值数 3",
+        "G3 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "field_ids": [
+        "F2",
+        "F3",
+        "F4",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 4,
+        "G2": 3,
+        "G3": 1
+      },
+      "findings": [
+        "G3 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "field_ids": [
+        "F2",
+        "F3",
+        "F5",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 3,
+        "G2": 3,
+        "G3": 1
+      },
+      "findings": [
+        "G3 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        2,
+        4,
+        5,
+        6
+      ],
+      "field_ids": [
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 3,
+        "G2": 2,
+        "G3": 2
+      },
+      "findings": [
+        "G2 可行值数 2 小于规定可能值数 3"
+      ]
+    },
+    {
+      "seqs": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "field_ids": [
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 3,
+        "G2": 2,
+        "G3": 3
+      },
+      "findings": [
+        "G2 可行值数 2 小于规定可能值数 3"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "field_ids": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 2,
+        "G3": 1
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G2 可行值数 2 小于规定可能值数 3",
+        "G3 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "field_ids": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 3,
+        "G3": 1
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G3 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "field_ids": [
+        "F1",
+        "F2",
+        "F3",
+        "F5",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 2,
+        "G3": 1
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G2 可行值数 2 小于规定可能值数 3",
+        "G3 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "field_ids": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 2,
+        "G3": 2
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G2 可行值数 2 小于规定可能值数 3"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "field_ids": [
+        "F1",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 2,
+        "G3": 3
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G2 可行值数 2 小于规定可能值数 3"
+      ]
+    },
+    {
+      "seqs": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "field_ids": [
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 3,
+        "G2": 2,
+        "G3": 1
+      },
+      "findings": [
+        "G2 可行值数 2 小于规定可能值数 3",
+        "G3 唯一值泄漏"
+      ]
+    },
+    {
+      "seqs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "field_ids": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "safe": false,
+      "sat": true,
+      "protected_sizes": {
+        "G1": 1,
+        "G2": 2,
+        "G3": 1
+      },
+      "findings": [
+        "G1 唯一值泄漏",
+        "G2 可行值数 2 小于规定可能值数 3",
+        "G3 唯一值泄漏"
+      ]
+    }
+  ]
+}

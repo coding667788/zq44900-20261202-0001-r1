@@ -1,0 +1,241 @@
+{
+  "all_passed": true,
+  "total": 39,
+  "passed": 39,
+  "checks": [
+    {
+      "axis": "差分反推",
+      "name": "预言机基线域 b={3,4,5,6}（既有并集 a+b=8 已差分收窄）",
+      "passed": true,
+      "detail": "oracle baseline: a=[2, 3, 4, 5], b=[3, 4, 5, 6], 可行向量 20"
+    },
+    {
+      "axis": "差分反推",
+      "name": "仅加并集字段 F4：b 收窄为 {4,5,6}（恰为政策下限 3，仍安全）",
+      "passed": true,
+      "detail": "oracle +F4: b=[4, 5, 6]"
+    },
+    {
+      "axis": "差分反推",
+      "name": "仅加区间字段 F5：b 收窄为 {3,4,5}，且经 a+b=8 跨群体差分 a→{3,4,5}",
+      "passed": true,
+      "detail": "oracle +F5: a=[3, 4, 5], b=[3, 4, 5]"
+    },
+    {
+      "axis": "差分反推",
+      "name": "F4+F5 联合：b={4,5}，可行值数 2 < 规定值数 3（非唯一的不足泄漏）",
+      "passed": true,
+      "detail": "oracle +F4+F5: b=[4, 5], 可行向量 2, 示例 {'a': 3, 'b': 5, 'c': 4}"
+    },
+    {
+      "axis": "差分反推",
+      "name": "引擎与独立枚举一致（子集 基线）",
+      "passed": true,
+      "detail": "engine A=[2, 3, 4, 5] B=[3, 4, 5, 6] C=[1, 2, 3, 4, 5]；oracle a=[2, 3, 4, 5] b=[3, 4, 5, 6] c=[1, 2, 3, 4, 5]"
+    },
+    {
+      "axis": "差分反推",
+      "name": "引擎与独立枚举一致（子集 (1,)）",
+      "passed": true,
+      "detail": "engine A=[2, 3, 4] B=[4, 5, 6] C=[3, 4, 5]；oracle a=[2, 3, 4] b=[4, 5, 6] c=[3, 4, 5]"
+    },
+    {
+      "axis": "差分反推",
+      "name": "引擎与独立枚举一致（子集 (2,)）",
+      "passed": true,
+      "detail": "engine A=[3, 4, 5] B=[3, 4, 5] C=[1, 2, 3, 4, 5]；oracle a=[3, 4, 5] b=[3, 4, 5] c=[1, 2, 3, 4, 5]"
+    },
+    {
+      "axis": "差分反推",
+      "name": "引擎与独立枚举一致（子集 (1, 2)）",
+      "passed": true,
+      "detail": "engine A=[3, 4] B=[4, 5] C=[4, 5]；oracle a=[3, 4] b=[4, 5] c=[4, 5]"
+    },
+    {
+      "axis": "差分反推",
+      "name": "引擎识别极小联合见证 {F4,F5}，且单字段均不违规（最小性）",
+      "passed": true,
+      "detail": "witnesses=[[1, 2]], recommended=[1]"
+    },
+    {
+      "axis": "抑制标记泄漏",
+      "name": "抑制标记 threshold=5 被解释为严格不等式 s<5（排除 s=5）",
+      "passed": true,
+      "detail": "marker 可行域=[0, 1, 2, 3, 4]"
+    },
+    {
+      "axis": "抑制标记泄漏",
+      "name": "基线（含并集 s+t=5）下 s 域={2,3,4,5}",
+      "passed": true,
+      "detail": "oracle baseline s=[2, 3, 4, 5]"
+    },
+    {
+      "axis": "抑制标记泄漏",
+      "name": "区间 F2=[4,5] 单独使 s={4,5}（大小 2，恰等于下限 K=2，安全）",
+      "passed": true,
+      "detail": "oracle +F2 s=[4, 5]"
+    },
+    {
+      "axis": "抑制标记泄漏",
+      "name": "抑制标记 F3(<5) 单独使 s={2,3,4}（安全）",
+      "passed": true,
+      "detail": "oracle +F3 s=[2, 3, 4]"
+    },
+    {
+      "axis": "抑制标记泄漏",
+      "name": "区间+抑制联合反推唯一值 s=4（仅 1 个可行向量）",
+      "passed": true,
+      "detail": "oracle +F2+F3 s=[4], count=1, example={'s': 4, 't': 1}"
+    },
+    {
+      "axis": "抑制标记泄漏",
+      "name": "引擎抑制约束枚举与独立预言机一致（子集 基线）",
+      "passed": true,
+      "detail": "engine S=[2, 3, 4, 5] oracle s=[2, 3, 4, 5]"
+    },
+    {
+      "axis": "抑制标记泄漏",
+      "name": "引擎抑制约束枚举与独立预言机一致（子集 (1,)）",
+      "passed": true,
+      "detail": "engine S=[4, 5] oracle s=[4, 5]"
+    },
+    {
+      "axis": "抑制标记泄漏",
+      "name": "引擎抑制约束枚举与独立预言机一致（子集 (2,)）",
+      "passed": true,
+      "detail": "engine S=[2, 3, 4] oracle s=[2, 3, 4]"
+    },
+    {
+      "axis": "抑制标记泄漏",
+      "name": "引擎抑制约束枚举与独立预言机一致（子集 (1, 2)）",
+      "passed": true,
+      "detail": "engine S=[4] oracle s=[4]"
+    },
+    {
+      "axis": "抑制标记泄漏",
+      "name": "引擎将 {F2,F3} 判为唯一值泄漏的极小联合见证",
+      "passed": true,
+      "detail": "witnesses=[([1, 2], 'unique_leak')]"
+    },
+    {
+      "axis": "新表自相矛盾",
+      "name": "独立预言机确认三组互斥字段对均无可行向量",
+      "passed": true,
+      "detail": "exact3∩[4,6] count=0；exact3∩<2 count=0；[4,6]∩<2 count=0"
+    },
+    {
+      "axis": "新表自相矛盾",
+      "name": "引擎判定子集 (1, 2) 不可满足（contradiction）",
+      "passed": true,
+      "detail": "sat=False contradiction=True"
+    },
+    {
+      "axis": "新表自相矛盾",
+      "name": "引擎判定子集 (1, 3) 不可满足（contradiction）",
+      "passed": true,
+      "detail": "sat=False contradiction=True"
+    },
+    {
+      "axis": "新表自相矛盾",
+      "name": "引擎判定子集 (2, 3) 不可满足（contradiction）",
+      "passed": true,
+      "detail": "sat=False contradiction=True"
+    },
+    {
+      "axis": "新表自相矛盾",
+      "name": "引擎判定子集 (1, 2, 3) 不可满足（contradiction）",
+      "passed": true,
+      "detail": "sat=False contradiction=True"
+    },
+    {
+      "axis": "新表自相矛盾",
+      "name": "矛盾用例的单子集 (1,) 自身可满足（保证成对极小性）",
+      "passed": true,
+      "detail": "sat=True safe=True domains={'C': [3]}"
+    },
+    {
+      "axis": "新表自相矛盾",
+      "name": "矛盾用例的单子集 (2,) 自身可满足（保证成对极小性）",
+      "passed": true,
+      "detail": "sat=True safe=True domains={'C': [4, 5, 6]}"
+    },
+    {
+      "axis": "新表自相矛盾",
+      "name": "矛盾用例的单子集 (3,) 自身可满足（保证成对极小性）",
+      "passed": true,
+      "detail": "sat=True safe=True domains={'C': [0, 1]}"
+    },
+    {
+      "axis": "新表自相矛盾",
+      "name": "矛盾用例的单子集 基线 自身可满足（保证成对极小性）",
+      "passed": true,
+      "detail": "sat=True safe=True domains={'C': [0, 1, 2, 3, 4, 5, 6]}"
+    },
+    {
+      "axis": "新表自相矛盾",
+      "name": "三个字段对均被识别为包含极小矛盾见证，且矛盾集不进入安全候选",
+      "passed": true,
+      "detail": "minimal contradictions=[(1, 2), (1, 3), (2, 3)], recommended=[1]"
+    },
+    {
+      "axis": "主夹具交叉复核",
+      "name": "独立枚举复核基线（仅 8 条既有约束）保护群体可行域",
+      "passed": true,
+      "detail": "oracle baseline protected={'G1': [2, 3, 4, 5], 'G2': [3, 4, 5, 6], 'G3': [2, 3, 4, 5]}, 可行向量 2000"
+    },
+    {
+      "axis": "主夹具交叉复核",
+      "name": "引擎基线域与独立枚举完全一致（全部 6 群体）",
+      "passed": true,
+      "detail": "engine={'G1': [2, 3, 4, 5], 'G2': [3, 4, 5, 6], 'G3': [2, 3, 4, 5], 'G4': [0, 1, 2, 3], 'G5': [0, 1, 2, 3], 'G6': [1, 2, 3, 4, 5]}"
+    },
+    {
+      "axis": "主夹具交叉复核",
+      "name": "独立枚举复核全表：G1={4} 唯一、G2={4,5} 不足 3 值、G3={4} 唯一",
+      "passed": true,
+      "detail": "oracle full protected={'G1': [4], 'G2': [4, 5], 'G3': [4]}, 可行向量 36"
+    },
+    {
+      "axis": "主夹具交叉复核",
+      "name": "引擎全表域与独立枚举完全一致（全部 6 群体）",
+      "passed": true,
+      "detail": "engine={'G1': [4], 'G2': [4, 5], 'G3': [4], 'G4': [1, 2, 3], 'G5': [0, 1, 2, 3], 'G6': [4, 5]}"
+    },
+    {
+      "axis": "主夹具交叉复核",
+      "name": "最小联合见证恰为 {F1}、{F2,F3}、{F4,F5}",
+      "passed": true,
+      "detail": "witness sets=[[1], [2, 3], [4, 5]]"
+    },
+    {
+      "axis": "主夹具交叉复核",
+      "name": "择优结果为保留 3 字段、编号序列最小集 (2,4,6)",
+      "passed": true,
+      "detail": "recommended=[2, 4, 6], maximal=[[2, 4, 6], [2, 5, 6], [3, 4, 6], [3, 5, 6]]"
+    },
+    {
+      "axis": "主夹具交叉复核",
+      "name": "独立枚举复核 推荐集 {F2,F4,F6} 的关键域",
+      "passed": true,
+      "detail": "oracle={'G1': [2, 3, 4, 5], 'G2': [4, 5, 6], 'G3': [4, 5]} count=560 耗时 2.4s（累计）"
+    },
+    {
+      "axis": "主夹具交叉复核",
+      "name": "独立枚举复核 见证 W1={F1} 的关键域",
+      "passed": true,
+      "detail": "oracle={'G1': [4], 'G2': [4, 5, 6], 'G3': [2, 3, 4, 5]} count=600 耗时 2.8s（累计）"
+    },
+    {
+      "axis": "主夹具交叉复核",
+      "name": "独立枚举复核 见证 W2={F2,F3} 的关键域",
+      "passed": true,
+      "detail": "oracle={'G3': [4]} count=600 耗时 3.1s（累计）"
+    },
+    {
+      "axis": "主夹具交叉复核",
+      "name": "独立枚举复核 见证 W3={F4,F5} 的关键域",
+      "passed": true,
+      "detail": "oracle={'G2': [4, 5]} count=320 耗时 4.2s（累计）"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "declaration_id": "PRIV-REVIEW-FIX-001",
+  "title": "安全事件汇报台 · 新公开表发布前群体隐私复核（虚构测试声明）",
+  "offline_only": true,
+  "data_notice": "本文件全部群体、名称、数值均为虚构夹具数据，不来自也不连接任何真实事件库。",
+  "caps": {
+    "max_basic_groups": 6,
+    "max_existing_constraints": 10,
+    "value_domain_per_variable": [0, 6],
+    "max_candidate_fields": 6,
+    "independent_enumeration_max_vars": 3
+  },
+  "groups": [
+    {
+      "id": "G1",
+      "name": "虚构·北闸机房值守组",
+      "protected": true,
+      "range": [0, 6],
+      "min_possible_values": 3,
+      "entity_scope": "北闸机房实体范围",
+      "note": "保护群体；政策要求发布后敏感事件计数至少保留 3 个可能整数值。"
+    },
+    {
+      "id": "G2",
+      "name": "虚构·西廊运维班组",
+      "protected": true,
+      "range": [0, 6],
+      "min_possible_values": 3,
+      "entity_scope": "西廊运维实体范围",
+      "note": "保护群体；与 G1、G6 的实体范围存在字典登记的重叠。"
+    },
+    {
+      "id": "G3",
+      "name": "虚构·东厅监控组",
+      "protected": true,
+      "range": [0, 6],
+      "min_possible_values": 2,
+      "entity_scope": "东厅监控实体范围",
+      "note": "保护群体；政策下限为 2 个可能值（即禁止唯一值）。"
+    },
+    {
+      "id": "G4",
+      "name": "虚构·南库安保组",
+      "protected": false,
+      "range": [0, 6],
+      "min_possible_values": 1,
+      "entity_scope": "南库实体范围",
+      "note": "非保护群体；与 G3 范围重叠。"
+    },
+    {
+      "id": "G5",
+      "name": "虚构·中区巡检组",
+      "protected": false,
+      "range": [0, 6],
+      "min_possible_values": 1,
+      "entity_scope": "中区巡检实体范围",
+      "note": "非保护群体；既有表已对其使用阈值抑制标记。"
+    },
+    {
+      "id": "G6",
+      "name": "虚构·跨区交接值守组",
+      "protected": false,
+      "range": [0, 6],
+      "min_possible_values": 1,
+      "entity_scope": "跨区交接实体范围",
+      "note": "非保护群体；与 G2 范围重叠。"
+    }
+  ],
+  "group_dictionary": {
+    "description": "群体字典登记各基本群体实体范围的重叠关系。重叠按成对共享范围声明，不同重叠边的共享范围互不包含。并集总数按包含-排除解释：若 x_i 为群体 i 的敏感事件计数，o_e 为重叠边 e=(a,b) 共享范围内的敏感事件数（同时计入 x_a 与 x_b），则发布群体集合 U 的并集总数 T = Σ_{i∈U} x_i − Σ_{e=(a,b), a,b∈U} o_e，且 0 ≤ o_e ≤ min(x_a, x_b)。",
+    "overlaps": [
+      {"id": "E12", "a": "G1", "b": "G2", "shared_scope": "S12 共用运维通道", "shared_variable": "o12"},
+      {"id": "E34", "a": "G3", "b": "G4", "shared_scope": "S34 联合机房", "shared_variable": "o34"},
+      {"id": "E26", "a": "G2", "b": "G6", "shared_scope": "S26 跨组值守交接区", "shared_variable": "o26"}
+    ]
+  },
+  "existing_releases": [
+    {"id": "B1", "table": "既有公开表 T-2026-11A（压缩区间）", "title": "G1 敏感事件数压缩区间", "record": {"kind": "interval", "target": "G1", "lo": 2, "hi": 5}},
+    {"id": "B2", "table": "既有公开表 T-2026-11A（压缩区间）", "title": "G2 敏感事件数压缩区间", "record": {"kind": "interval", "target": "G2", "lo": 1, "hi": 6}},
+    {"id": "B3", "table": "既有公开表 T-2026-11A（压缩区间）", "title": "G3 敏感事件数压缩区间", "record": {"kind": "interval", "target": "G3", "lo": 1, "hi": 6}},
+    {"id": "B4", "table": "既有公开表 T-2026-11A（压缩区间）", "title": "G4 敏感事件数压缩区间", "record": {"kind": "interval", "target": "G4", "lo": 0, "hi": 3}},
+    {"id": "B5", "table": "既有公开表 T-2026-11B（阈值抑制标记）", "title": "G5 单元格阈值抑制标记（阈值 4）", "record": {"kind": "suppressed", "target": "G5", "threshold": 4}},
+    {"id": "B6", "table": "既有公开表 T-2026-11C（群体并集总数）", "title": "G1∪G2 敏感事件并集总数（重叠 E12）", "record": {"kind": "union_total", "groups": ["G1", "G2"], "value": 8}},
+    {"id": "B7", "table": "既有公开表 T-2026-11C（群体并集总数）", "title": "G3∪G4 敏感事件并集总数（重叠 E34）", "record": {"kind": "union_total", "groups": ["G3", "G4"], "value": 5}},
+    {"id": "B8", "table": "既有公开表 T-2026-11A（压缩区间）", "title": "G6 敏感事件数压缩区间", "record": {"kind": "interval", "target": "G6", "lo": 1, "hi": 5}}
+  ],
+  "new_public_table": {
+    "table_id": "NEW-TBL-2026-12-REVIEW",
+    "title": "拟于发布台上线的新公开表（6 个候选字段，编号 F1—F6）",
+    "fields": [
+      {"seq": 1, "id": "F1", "title": "G1 敏感事件数精确值", "record": {"kind": "exact", "target": "G1", "value": 4}},
+      {"seq": 2, "id": "F2", "title": "G3 敏感事件数压缩区间 [4,5]", "record": {"kind": "interval", "target": "G3", "lo": 4, "hi": 5}},
+      {"seq": 3, "id": "F3", "title": "G3 阈值抑制标记（阈值 5）", "record": {"kind": "suppressed", "target": "G3", "threshold": 5}},
+      {"seq": 4, "id": "F4", "title": "G2∪G6 敏感事件并集总数 9（重叠 E26）", "record": {"kind": "union_total", "groups": ["G2", "G6"], "value": 9}},
+      {"seq": 5, "id": "F5", "title": "G2 敏感事件数压缩区间 [3,5]", "record": {"kind": "interval", "target": "G2", "lo": 3, "hi": 5}},
+      {"seq": 6, "id": "F6", "title": "G5 敏感事件数压缩区间 [0,3]", "record": {"kind": "interval", "target": "G5", "lo": 0, "hi": 3}}
+    ]
+  },
+  "policy": {
+    "rule": "对每个标记 protected 的群体：加入全部输入约束后，若可行计数域大小为 1，判定为缩到唯一值（精确反推）；若可行值数小于该群体 min_possible_values，判定为规定可能值数不足；若约束集合无可满足向量，判定为新表自相矛盾，不得发布。",
+    "tie_break": "在所有可安全发布的候选字段集（既满足隐私下限又可满足）中，取保留字段数最多的一组；字段数相同取编号序列（按 seq 升序排列的元组）字典序最小者。",
+    "baseline_principle": "既有公开表约束与新表候选字段同等纳入枚举；抑制标记按严格不等式纳入；所有裁决均由穷举可行域复核。"
+  }
+}
